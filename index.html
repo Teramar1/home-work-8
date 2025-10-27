@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Експерименти з блоковою моделлю</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Експерименти з блоковою моделлю</h1>
+    <nav>
+      <ul id="menu">
+        <li><button onclick="showSection(1)">1. Блокові та інлайнові елементи</button></li>
+        <li><button onclick="showSection(2)">2. Нормалізація стилів</button></li>
+        <li><button onclick="showSection(3)">3. Властивість display</button></li>
+        <li><button onclick="showSection(4)">4. Float та clear</button></li>
+        <li><button onclick="showSection(5)">5. Overflow</button></li>
+        <li><button onclick="showSection(6)">6. Позиціонування</button></li>
+        <li><button onclick="showSection(7)">7. Box-sizing</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="s1" class="content-section">
+      <h2>1. Блокові та інлайнові елементи</h2>
+      <div class="example">
+        <div class="block">Це блоковий елемент DIV</div>
+        <span class="inline">Це інлайновий елемент SPAN</span>
+      </div>
+    </section>
+
+    <section id="s2" class="content-section hidden">
+      <h2>2. Нормалізація стилів</h2>
+      <div class="example">
+        <button>Кнопка</button>
+        <input type="text" placeholder="Поле вводу">
+      </div>
+    </section>
+
+    <section id="s3" class="content-section hidden">
+      <h2>3. Властивість display</h2>
+      <div class="example">
+        <div class="disp1">block</div>
+        <div class="disp2">inline-block</div>
+        <div class="disp3">none</div>
+      </div>
+    </section>
+
+    <section id="s4" class="content-section hidden">
+      <h2>4. Float та clear</h2>
+      <div class="example">
+        <div class="float-box left">Ліворуч</div>
+        <div class="float-box right">Праворуч</div>
+        <div class="clearfix">Очищення потоку</div>
+      </div>
+    </section>
+
+    <section id="s5" class="content-section hidden">
+      <h2>5. Overflow</h2>
+      <div class="example overflow">
+        Дуже довгий текст, який виходить за межі контейнера...
+      </div>
+    </section>
+
+    <section id="s6" class="content-section hidden">
+      <h2>6. Позиціонування</h2>
+      <div class="example position">
+        <div class="box static">static</div>
+        <div class="box relative">relative</div>
+        <div class="box absolute">absolute</div>
+        <div class="box fixed">fixed</div>
+      </div>
+    </section>
+
+    <section id="s7" class="content-section hidden">
+      <h2>7. Box-sizing</h2>
+      <div class="example">
+        <div class="box1">content-box</div>
+        <div class="box2">border-box</div>
+      </div>
+    </section>
+
+    <div class="pagination">
+      <button id="prev" onclick="prevSection()">Попередня</button>
+      <button id="next" onclick="nextSection()">Наступна</button>
+    </div>
+  </main>
+
+  <script>
+    let current = 1;
+    const total = 7;
+
+    function showSection(n) {
+      if (n < 1) n = 1;
+      if (n > total) n = total;
+      current = n;
+      document.querySelectorAll('.content-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById('s' + n).classList.remove('hidden');
+    }
+
+    function nextSection() {
+      if(current < total) showSection(current + 1);
+    }
+
+    function prevSection() {
+      if(current > 1) showSection(current - 1);
+    }
+
+    showSection(1);
+  </script>
+</body>
+</html>

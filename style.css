@@ -1,0 +1,112 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  color: #222;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background: #333;
+  color: white;
+  padding: 10px 20px;
+}
+
+h1 { margin: 0; }
+
+nav ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+nav button {
+  background: #555;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+nav button:hover {
+  background: #777;
+}
+
+main {
+  padding: 20px;
+}
+
+.hidden {
+  display: none;
+}
+
+.example {
+  margin: 15px 0;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid #ccc;
+}
+
+.block {
+  background: lightblue;
+  margin-bottom: 5px;
+  padding: 10px;
+}
+
+.inline {
+  background: lightcoral;
+  padding: 5px;
+}
+
+.disp1 { display: block; background: lightgreen; margin: 4px; }
+.disp2 { display: inline-block; background: lightyellow; margin: 4px; }
+.disp3 { display: none; }
+
+.float-box {
+  width: 100px; height: 50px;
+  background: lightblue;
+  margin: 5px;
+}
+
+.left { float: left; }
+.right { float: right; background: lightcoral; }
+.clearfix { clear: both; background: lightgray; padding: 10px; }
+
+.overflow {
+  width: 200px; height: 60px; border: 1px solid #000;
+  overflow: auto;
+}
+
+.position { 
+  position: relative; 
+  height: 250px; /* Збільшена висота, щоб видно fixed */
+  border: 1px solid #ccc;
+  padding-bottom: 60px; /* Додаткове місце для fixed */
+}
+
+.box {
+  width: 80px; height: 40px;
+  margin: 5px; background: #ddd; padding: 5px;
+}
+
+.relative { position: relative; top: 10px; left: 20px; background: lightblue; }
+.absolute { position: absolute; top: 20px; left: 120px; background: lightgreen; }
+.fixed { position: fixed; bottom: 10px; right: 10px; background: lightcoral; }
+
+.box1, .box2 {
+  width: 100px; height: 100px; margin: 10px;
+  border: 5px solid black; padding: 10px;
+  background: lightblue; display: inline-block;
+}
+
+.box1 { box-sizing: content-box; }
+.box2 { box-sizing: border-box; background: lightcoral; }
+
+.pagination {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+}
